@@ -3,6 +3,7 @@
 import React from "react";
 import { Server, Smartphone, Network, Sparkles } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function WhatIBuildSection() {
   const items = [
@@ -34,11 +35,9 @@ export default function WhatIBuildSection() {
 
   return (
     <section className="mb-32 max-w-6xl mx-auto px-6 sm:px-8">
-      
+
       <ScrollReveal direction="up" distance={30} duration={600}>
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-12 tracking-tight">
-          WHAT I BUILD
-        </h2>
+        <SectionHeading accent="#FF5A5F">WHAT I BUILD</SectionHeading>
       </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -51,32 +50,31 @@ export default function WhatIBuildSection() {
               distance={40}
               duration={700}
               delay={idx * 120}
+              className="h-full"
             >
               <div
-                className="glass-panel p-8 rounded-3xl border border-white/10 glass-panel-hover group relative overflow-hidden h-full"
+                className="neo-card neo-card-hover group relative overflow-hidden h-full p-7 sm:p-8"
+                style={{ backgroundColor: `${item.accent}1F` }}
               >
+                {/* Decorative circle */}
                 <div
-                  className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full blur-3xl opacity-10 pointer-events-none group-hover:opacity-25 transition-opacity"
-                  style={{ backgroundColor: item.accent }}
+                  className="absolute -right-8 -bottom-8 w-36 h-36 rounded-full border-2 border-[#17140F]/15 opacity-60 pointer-events-none"
+                  style={{ backgroundColor: `${item.accent}33` }}
                 />
 
-                <div className="flex items-start gap-5">
+                <div className="flex items-start gap-5 relative z-10">
                   <div
-                    className="p-3.5 rounded-2xl border shrink-0 transition-transform group-hover:scale-110"
-                    style={{
-                      backgroundColor: `${item.accent}15`,
-                      borderColor: `${item.accent}30`,
-                      color: item.accent,
-                    }}
+                    className="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] shrink-0 transition-transform group-hover:-rotate-6 group-hover:scale-105"
+                    style={{ color: item.accent }}
                   >
                     <Icon className="w-6 h-6" />
                   </div>
 
                   <div>
-                    <h3 className="font-display text-xl font-bold text-white mb-2 tracking-tight group-hover:text-[#3B82F6] transition-colors">
+                    <h3 className="font-display text-xl font-bold text-[#17140F] mb-2 tracking-tight">
                       {item.title}
                     </h3>
-                    <p className="font-sans text-sm text-[#c4c7c8] leading-relaxed">
+                    <p className="font-sans text-sm text-[#5A5346] leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -90,5 +88,3 @@ export default function WhatIBuildSection() {
     </section>
   );
 }
-
-

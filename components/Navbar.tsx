@@ -32,19 +32,22 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="z-50 fixed top-6 left-1/2 -translate-x-1/2 w-auto max-w-fit rounded-full bg-[#131313]/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] px-4 sm:px-6 py-2.5 nav-glass">
-      {/* Centered Nav Links */}
-      <nav className="flex items-center space-x-4 sm:space-x-8">
+    <header className="z-50 fixed top-5 left-1/2 -translate-x-1/2 w-auto max-w-[calc(100vw-1.5rem)] rounded-full bg-[#FFFDF8]/95 backdrop-blur-xl border-2 border-[#17140F] shadow-[4px_4px_0_#17140F] px-3 sm:px-4 py-2">
+      <nav className="flex items-center gap-1 sm:gap-2">
+        <span className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-[#FFD23F] border-2 border-[#17140F] mr-1 shrink-0">
+          <span className="w-2 h-2 rounded-full bg-[#17140F]" />
+        </span>
+
         {navLinks.map((link) => {
           const isActive = activeSection === link.href.substring(1);
           return (
             <a
               key={link.name}
               href={link.href}
-              className={`font-sans text-xs sm:text-sm font-medium transition-all duration-300 px-2 sm:px-3 py-1 rounded-full ${
+              className={`font-sans text-[11px] sm:text-sm font-semibold transition-all duration-200 px-2.5 sm:px-4 py-1.5 rounded-full border-2 ${
                 isActive
-                  ? "text-white bg-white/10 shadow-sm"
-                  : "text-[#c4c7c8] hover:text-white hover:bg-white/5"
+                  ? "bg-[#C8F24E] border-[#17140F] text-[#17140F] shadow-[2px_2px_0_#17140F] -translate-y-0.5"
+                  : "border-transparent text-[#5A5346] hover:text-[#17140F] hover:bg-[#FFD23F]/40"
               }`}
             >
               {link.name}
@@ -55,5 +58,3 @@ export default function Navbar() {
     </header>
   );
 }
-
-

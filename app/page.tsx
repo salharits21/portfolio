@@ -9,7 +9,7 @@ import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#07070A] text-[#F8F9FA] relative selection:bg-[#6366F1]/30 selection:text-white">
+    <main className="min-h-screen bg-[#FFF9F0] text-[#17140F] relative selection:bg-[#C8F24E] selection:text-[#17140F]">
       <Navbar />
       <Hero />
       <AboutSection />
@@ -21,5 +21,3 @@ export default function Home() {
     </main>
   );
 }
-
-

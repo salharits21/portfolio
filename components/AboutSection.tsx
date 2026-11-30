@@ -1,13 +1,14 @@
 "use client";
 
 import React from "react";
-import { GraduationCap, Award, MapPin, Calendar } from "lucide-react";
+import { GraduationCap, Award, MapPin } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="mb-32 grid grid-cols-1 md:grid-cols-12 gap-12 max-w-6xl mx-auto px-6 sm:px-8">
-      
+    <section id="about" className="mb-32 grid grid-cols-1 md:grid-cols-12 gap-12 max-w-6xl mx-auto px-6 sm:px-8 scroll-mt-28">
+
       {/* Left Column: About Me Bio */}
       <ScrollReveal
         direction="up"
@@ -15,24 +16,30 @@ export default function AboutSection() {
         duration={750}
         className="md:col-span-5 flex flex-col justify-start"
       >
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-6 tracking-tight">
-          About Me
-        </h2>
+        <SectionHeading accent="#FF7BC5">About Me</SectionHeading>
 
-        <div className="glass-panel p-8 rounded-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#3B82F6]/10 blur-3xl rounded-full pointer-events-none" />
-          
-          <p className="font-sans text-base text-[#c4c7c8] leading-relaxed mb-5 relative z-10">
-            I'm <strong className="text-white font-semibold">Faishal Harits Al Fajri</strong>, a Software Engineering graduate from Telkom University Bandung with a strong interest in building reliable web applications and backend systems.
+        <div className="neo-card p-7 sm:p-8 relative overflow-hidden">
+          {/* Decorative dots */}
+          <div className="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-[#FF7BC5]/40 border-2 border-[#17140F]/10 pointer-events-none" />
+          <div className="absolute top-5 right-5 w-3 h-3 rounded-full bg-[#FF5A5F] border-2 border-[#17140F]" />
+
+          <p className="font-sans text-base text-[#5A5346] leading-relaxed mb-5 relative z-10">
+            I&apos;m <strong className="text-[#17140F] font-bold">Faishal Harits Al Fajri</strong>, a Software Engineering graduate from Telkom University Bandung with a strong interest in building reliable web applications and backend systems.
           </p>
 
-          <p className="font-sans text-base text-[#c4c7c8] leading-relaxed mb-5 relative z-10">
+          <p className="font-sans text-base text-[#5A5346] leading-relaxed mb-5 relative z-10">
             My experience spans full-stack development, RESTful APIs, database design, system integration, and software development in both academic and professional environments.
           </p>
 
-          <p className="font-sans text-base text-[#c4c7c8] leading-relaxed relative z-10">
+          <p className="font-sans text-base text-[#5A5346] leading-relaxed relative z-10">
             I enjoy working at the intersection of product ideas and engineering implementation — turning requirements into structured, maintainable, and usable software.
           </p>
+
+          <div className="mt-6 pt-5 border-t-2 border-dashed border-[#17140F]/20 flex gap-1.5">
+            <span className="h-2.5 w-10 rounded-full bg-[#2F6BFF] border border-[#17140F]" />
+            <span className="h-2.5 w-6 rounded-full bg-[#FFD23F] border border-[#17140F]" />
+            <span className="h-2.5 w-3 rounded-full bg-[#C8F24E] border border-[#17140F]" />
+          </div>
         </div>
       </ScrollReveal>
 
@@ -44,39 +51,57 @@ export default function AboutSection() {
         delay={150}
         className="md:col-span-7 flex flex-col justify-start"
       >
-        <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-8 tracking-tight">
-          Education
-        </h3>
+        <div className="flex items-center gap-3 mb-10 sm:mb-12">
+          <span className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#8B5CF6] border-2 border-[#17140F] shrink-0" />
+          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#17140F] tracking-tight">
+            Education
+          </h3>
+          <span className="hidden sm:block flex-1 h-[2px] bg-[#17140F]/12 ml-2" />
+        </div>
 
-        <div className="relative border-l border-white/10 ml-2 sm:ml-4 pl-8 sm:pl-10 pb-4">
-          {/* Glowing Gradient Line */}
-          <div className="absolute left-[-1px] top-0 h-full w-[2px] bg-gradient-to-b from-[#3B82F6] via-[#8B5CF6]/40 to-transparent pointer-events-none" />
+        <div className="relative ml-2 sm:ml-4 pl-8 sm:pl-10 pb-4 flex-1 flex flex-col">
+          {/* Timeline line */}
+          <div className="absolute left-0 top-0 h-full w-[2px] bg-[#17140F]/20 pointer-events-none" />
 
-          {/* Glowing Timeline Marker Dot perfectly centered on the line */}
-          <div className="absolute left-[-6px] top-1.5 w-3 h-3 bg-[#3B82F6] rounded-full shadow-[0_0_12px_rgba(59,130,246,0.9)] ring-4 ring-[#0A0A0A]" />
+          {/* Timeline marker */}
+          <div className="absolute left-[-9px] top-1.5 w-5 h-5 bg-[#FFD23F] border-2 border-[#17140F] rounded-full shadow-[2px_2px_0_#17140F]" />
 
-          <p className="font-mono-tech text-xs text-[#8e9192] uppercase tracking-wider mb-2">
-            GRADUATION: AUGUST 2026
-          </p>
+          <div className="neo-card p-6 sm:p-7 relative overflow-hidden flex-1 flex flex-col">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-[#8B5CF6]/15 blur-2xl rounded-full pointer-events-none" />
+            <GraduationCap className="absolute -bottom-8 -right-6 w-40 h-40 text-[#8B5CF6]/10 pointer-events-none" strokeWidth={1.25} />
 
-          <h4 className="font-sans text-xl font-bold text-white mb-1">
-            Telkom University
-          </h4>
+            <div className="my-auto py-4 relative z-10">
+              <p className="font-mono-tech text-[11px] text-[#5A5346] uppercase tracking-[0.16em] mb-2 flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[#8B5CF6]" />
+                GRADUATION: AUGUST 2026
+              </p>
 
-          <p className="font-sans text-base text-[#c4c7c8] mb-3">
-            Bachelor of Software Engineering (S.T. / S.Kom)
-          </p>
+              <h4 className="font-display text-xl sm:text-2xl font-bold text-[#17140F] mb-1">
+                Telkom University
+              </h4>
 
-          <div className="flex items-center gap-2 text-xs font-mono-tech text-[#8e9192] mb-4">
-            <MapPin className="w-3.5 h-3.5 text-[#3B82F6]" />
-            <span>Bandung, West Java</span>
-          </div>
+              <p className="font-sans text-base text-[#5A5346] mb-4">
+                Bachelor of Software Engineering (S.T. / S.Kom)
+              </p>
 
-          <div className="inline-flex items-center space-x-2 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-lg">
-            <Award className="w-4 h-4 text-[#3B82F6]" />
-            <span className="font-mono-tech text-xs font-semibold text-white">
-              GPA: 3.55 / 4.00
-            </span>
+              <div className="flex items-center gap-2 text-xs font-mono-tech text-[#5A5346] mb-5">
+                <MapPin className="w-3.5 h-3.5 text-[#FF5A5F]" />
+                <span>Bandung, West Java</span>
+              </div>
+
+              <div className="inline-flex items-center space-x-2 bg-[#C8F24E] border-2 border-[#17140F] px-3.5 py-1.5 rounded-lg shadow-[2px_2px_0_#17140F] w-fit">
+                <Award className="w-4 h-4 text-[#17140F]" />
+                <span className="font-mono-tech text-xs font-bold text-[#17140F]">
+                  GPA: 3.55 / 4.00
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-8 flex items-center gap-2 relative z-10">
+              <span className="h-2 flex-1 rounded-full bg-[#8B5CF6]/15" />
+              <span className="h-2 w-10 rounded-full bg-[#8B5CF6]/30" />
+              <span className="h-2 w-4 rounded-full bg-[#FFD23F]" />
+            </div>
           </div>
         </div>
 
@@ -85,5 +110,3 @@ export default function AboutSection() {
     </section>
   );
 }
-
-

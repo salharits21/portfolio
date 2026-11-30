@@ -3,6 +3,7 @@
 import React from "react";
 import { Code2, Server, Layout, Database, Wrench } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function SkillsSection() {
   const skillGroups = [
@@ -39,12 +40,10 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8">
-      
+    <section id="skills" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8 scroll-mt-28">
+
       <ScrollReveal direction="up" distance={30} duration={600}>
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-12 tracking-tight">
-          TECH STACK
-        </h2>
+        <SectionHeading accent="#C8F24E">TECH STACK</SectionHeading>
       </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -57,32 +56,33 @@ export default function SkillsSection() {
               distance={40}
               duration={700}
               delay={idx * 100}
+              className="h-full"
             >
-              <div
-                className="glass-panel p-6 rounded-2xl border border-white/10 glass-panel-hover flex flex-col justify-between h-full"
-              >
-                <div>
-                  <div className="flex items-center gap-3 mb-6">
-                    <div
-                      className="p-2.5 rounded-xl border"
-                      style={{
-                        backgroundColor: `${group.accent}15`,
-                        borderColor: `${group.accent}30`,
-                        color: group.accent,
-                      }}
-                    >
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-display text-lg font-bold text-white tracking-tight">
-                      {group.category}
-                    </h3>
-                  </div>
+              <div className="neo-card neo-card-hover overflow-hidden flex flex-col h-full">
 
+                {/* Colored header */}
+                <div
+                  className="p-5 border-b-2 border-[#17140F] flex items-center gap-3"
+                  style={{ backgroundColor: `${group.accent}2E` }}
+                >
+                  <div
+                    className="p-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#17140F] shadow-[2px_2px_0_#17140F] shrink-0"
+                    style={{ color: group.accent }}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#17140F] tracking-tight">
+                    {group.category}
+                  </h3>
+                </div>
+
+                {/* Skill chips */}
+                <div className="p-5 flex-1">
                   <div className="flex flex-wrap gap-2">
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="font-mono-tech text-xs px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white hover:border-[#3B82F6]/50 transition-colors"
+                        className="font-mono-tech text-[11px] font-medium px-3 py-1.5 rounded-full bg-[#FFF9F0] border-2 border-[#17140F]/80 text-[#17140F] hover:bg-[#C8F24E] transition-colors cursor-default"
                       >
                         {skill}
                       </span>
@@ -90,9 +90,13 @@ export default function SkillsSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono-tech text-[11px] text-[#8e9192]">
+                {/* Footer */}
+                <div className="px-5 py-3 border-t-2 border-dashed border-[#17140F]/20 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-wider text-[#5A5346]">
                   <span>{group.skills.length} tools</span>
-                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: group.accent }} />
+                  <span
+                    className="w-3 h-3 rounded-full border-2 border-[#17140F]"
+                    style={{ backgroundColor: group.accent }}
+                  />
                 </div>
               </div>
             </ScrollReveal>
@@ -103,5 +107,3 @@ export default function SkillsSection() {
     </section>
   );
 }
-
-

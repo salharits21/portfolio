@@ -31,8 +31,8 @@ export default function ScrollReveal({
   useEffect(() => {
     // Check if IntersectionObserver is available
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      setIsVisible(true);
-      return;
+      const frame = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const currentRef = domRef.current;

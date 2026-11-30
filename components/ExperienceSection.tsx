@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowRight, MapPin, Calendar } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function ExperienceSection() {
   const responsibilities = [
@@ -13,62 +14,69 @@ export default function ExperienceSection() {
 
   const tags = ["Laravel", "React", "Node.js", "OpenGrep", "Webphone", "PostgreSQL", "REST APIs"];
 
+  const tagColors = ["#FFD23F", "#C8F24E", "#FF7BC5", "#8B5CF6", "#2F6BFF", "#17C7A8", "#FF5A5F"];
+
   return (
-    <section id="experience" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8">
+    <section id="experience" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8 scroll-mt-28">
       <ScrollReveal direction="up" distance={30} duration={600}>
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-12 tracking-tight">
-          Experience
-        </h2>
+        <SectionHeading accent="#8B5CF6">Experience</SectionHeading>
       </ScrollReveal>
 
       <ScrollReveal direction="up" distance={40} duration={800} delay={150}>
-        <div className="max-w-3xl relative border-l border-white/10 ml-2 sm:ml-4">
-          {/* Glowing Gradient Line */}
-          <div className="absolute left-[-1px] top-0 h-full w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#8B5CF6]/40 to-transparent pointer-events-none" />
+        <div className="max-w-3xl relative ml-2 sm:ml-4 pl-8 sm:pl-12">
 
-          <div className="relative pl-8 sm:pl-12 pb-8">
-            {/* Glowing Violet Marker Dot */}
-            <div className="absolute left-[-6px] top-1.5 w-3 h-3 bg-[#8B5CF6] rounded-full shadow-[0_0_12px_rgba(139,92,246,0.9)] ring-4 ring-[#0A0A0A]" />
+          {/* Timeline line */}
+          <div className="absolute left-0 top-2 bottom-0 w-[2px] bg-[#17140F]/20 pointer-events-none" />
+
+          {/* Timeline marker */}
+          <div className="absolute left-[-9px] top-2 w-5 h-5 bg-[#8B5CF6] border-2 border-[#17140F] rounded-full shadow-[2px_2px_0_#17140F]" />
+
+          <div className="neo-card p-6 sm:p-8 relative overflow-hidden">
+            {/* Decorative corner glow */}
+            <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#8B5CF6]/15 rounded-full blur-2xl pointer-events-none" />
 
             {/* Header Info */}
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-2">
-              <h3 className="font-display text-2xl font-bold text-white">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2 relative z-10">
+              <h3 className="font-display text-2xl font-bold text-[#17140F]">
                 Software Developer Intern
               </h3>
-              <span className="font-mono-tech text-xs text-[#8e9192] flex items-center gap-1 mt-1 sm:mt-0">
+              <span className="font-mono-tech text-[11px] text-[#17140F] flex items-center gap-1.5 bg-[#FFF1DC] border-2 border-[#17140F] rounded-full px-3 py-1 w-fit">
                 <Calendar className="w-3.5 h-3.5 text-[#8B5CF6]" />
                 July 2025 – September 2025
               </span>
             </div>
 
-            <div className="flex items-center gap-4 mb-6">
-              <p className="font-sans text-lg font-semibold text-[#8B5CF6]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 relative z-10">
+              <p className="font-display text-lg font-bold text-[#8B5CF6]">
                 Telkom Indonesia
               </p>
-              <span className="text-xs font-mono-tech text-[#8e9192] flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span className="text-xs font-mono-tech text-[#5A5346] flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-[#FF5A5F]" />
                 Bandung, Indonesia
               </span>
             </div>
 
-            {/* Deliverables Panel matching reference2.html */}
-            <div className="glass-panel p-6 rounded-xl border-l-4 border-l-[#8B5CF6] mb-6">
-              <ul className="space-y-4 font-sans text-sm text-[#c4c7c8]">
+            {/* Deliverables Panel */}
+            <div className="bg-[#F4EEFF] p-5 sm:p-6 rounded-2xl border-2 border-[#17140F] mb-6 relative z-10">
+              <ul className="space-y-4 font-sans text-sm text-[#4A4438]">
                 {responsibilities.map((item, idx) => (
                   <li key={idx} className="flex items-start">
-                    <ArrowRight className="w-4 h-4 text-[#8B5CF6] mr-3 mt-0.5 shrink-0" />
-                    <span className="leading-relaxed">{item}</span>
+                    <span className="w-6 h-6 rounded-full bg-[#8B5CF6] border-2 border-[#17140F] flex items-center justify-center mr-3 mt-0.5 shrink-0">
+                      <ArrowRight className="w-3.5 h-3.5 text-white" />
+                    </span>
+                    <span className="leading-relaxed pt-0.5">{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Tech Chips */}
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
+            <div className="flex flex-wrap gap-2 relative z-10">
+              {tags.map((tag, idx) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-md font-mono-tech text-xs bg-white/5 border border-white/10 text-[#c4c7c8]"
+                  className="px-3 py-1 rounded-full font-mono-tech text-[11px] font-semibold text-[#17140F] border-2 border-[#17140F] shadow-[1.5px_1.5px_0_#17140F]"
+                  style={{ backgroundColor: `${tagColors[idx % tagColors.length]}33` }}
                 >
                   {tag}
                 </span>
@@ -81,5 +89,3 @@ export default function ExperienceSection() {
     </section>
   );
 }
-
-

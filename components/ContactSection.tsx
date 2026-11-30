@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUp, ExternalLink } from "lucide-react";
+import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUp } from "lucide-react";
 import GitHubIcon from "@/components/GitHubIcon";
 import ScrollReveal from "@/components/ScrollReveal";
 
@@ -45,37 +45,47 @@ export default function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="w-full border-t border-white/10 pt-20 bg-[#0e0e0e] relative">
+    <footer id="contact" className="w-full border-t-2 border-[#17140F] pt-20 bg-[#FFF1DC] relative overflow-hidden scroll-mt-20">
+
+      {/* Decorative background shapes */}
+      <div className="absolute top-10 left-[8%] w-16 h-16 rounded-full bg-[#FF7BC5] border-2 border-[#17140F] float-slow hidden md:block" />
+      <div className="absolute top-24 right-[10%] w-12 h-12 rounded-xl bg-[#C8F24E] border-2 border-[#17140F] rotate-12 float-slower hidden md:block" />
 
       {/* Contact Main Box */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-8 mb-20">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 mb-20 relative z-10">
         <ScrollReveal direction="up" distance={40} duration={800}>
-          <div className="glass-panel p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden border border-white/10 shadow-2xl">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-[#3B82F6]/10 blur-3xl rounded-full pointer-events-none" />
+          <div className="bg-[#FFD23F] p-6 sm:p-12 rounded-[2rem] relative overflow-hidden border-2 border-[#17140F] shadow-[10px_10px_0_#17140F] text-center">
 
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4 relative z-10">
-              Let's build something useful.
+            {/* Decorative circles inside card */}
+            <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#FFFDF8]/40 border-2 border-[#17140F]/10 pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-[#FF7BC5]/30 border-2 border-[#17140F]/10 pointer-events-none" />
+
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#17140F] tracking-tight mb-4 relative z-10">
+              Let&apos;s build something useful.
             </h2>
 
-            <p className="font-sans text-base sm:text-lg text-[#c4c7c8] max-w-xl mx-auto mb-10 relative z-10">
-              Have a project, opportunity, or idea worth discussing? I'd be happy to connect.
+            <p className="font-sans text-base sm:text-lg text-[#3E382C] max-w-xl mx-auto mb-10 relative z-10">
+              Have a project, opportunity, or idea worth discussing? I&apos;d be happy to connect.
             </p>
 
-            {/* Contact Details Grid (2x2 on sm+) */}
+            {/* Contact Details Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto mb-10 text-left relative z-10">
 
               {/* Email */}
-              <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center justify-between group hover:border-[#3B82F6]/50 transition-colors">
+              <div className="bg-[#FFFDF8] p-4 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform">
                 <div className="overflow-hidden">
-                  <span className="font-mono-tech text-[10px] text-[#8e9192] uppercase block mb-0.5">EMAIL</span>
-                  <span className="font-mono-tech text-xs text-white font-medium truncate block">{email}</span>
+                  <span className="font-mono-tech text-[10px] text-[#5A5346] uppercase tracking-wider flex items-center gap-1 mb-0.5">
+                    <Mail className="w-3 h-3 text-[#FF5A5F]" />
+                    EMAIL
+                  </span>
+                  <span className="font-mono-tech text-xs text-[#17140F] font-semibold truncate block">{email}</span>
                 </div>
                 <button
                   onClick={() => copyToClipboard(email, "email")}
                   title="Copy Email"
-                  className="p-1.5 rounded bg-white/5 hover:bg-white/10 text-[#c4c7c8] hover:text-white transition-colors shrink-0 ml-2"
+                  className="p-2 rounded-lg bg-[#FFF1DC] hover:bg-[#C8F24E] text-[#17140F] border-2 border-[#17140F] transition-colors shrink-0"
                 >
-                  {copiedEmail ? <Check className="w-4 h-4 text-[#10B981]" /> : <Copy className="w-4 h-4" />}
+                  {copiedEmail ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
@@ -84,13 +94,13 @@ export default function ContactSection() {
                 href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center justify-between group hover:border-[#0A66C2]/50 hover:bg-white/10 transition-colors"
+                className="bg-[#FFFDF8] p-4 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform"
               >
                 <div className="overflow-hidden">
-                  <span className="font-mono-tech text-[10px] text-[#8e9192] uppercase block mb-0.5">LINKEDIN</span>
-                  <span className="font-mono-tech text-xs text-white font-medium truncate block">Faishal Harits Al Fajri</span>
+                  <span className="font-mono-tech text-[10px] text-[#5A5346] uppercase tracking-wider block mb-0.5">LINKEDIN</span>
+                  <span className="font-mono-tech text-xs text-[#17140F] font-semibold truncate block">Faishal Harits Al Fajri</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#0A66C2]/15 text-[#0A66C2] group-hover:bg-[#0A66C2] group-hover:text-white transition-colors shrink-0 ml-2">
+                <div className="p-2 rounded-lg bg-[#0A66C2] text-white border-2 border-[#17140F] shrink-0">
                   <LinkedInIcon className="w-4 h-4" />
                 </div>
               </a>
@@ -100,75 +110,61 @@ export default function ContactSection() {
                 href={github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center justify-between group hover:border-white/30 hover:bg-white/10 transition-colors"
+                className="bg-[#FFFDF8] p-4 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform"
               >
                 <div className="overflow-hidden">
-                  <span className="font-mono-tech text-[10px] text-[#8e9192] uppercase block mb-0.5">GITHUB</span>
-                  <span className="font-mono-tech text-xs text-white font-medium truncate block">salharits21</span>
+                  <span className="font-mono-tech text-[10px] text-[#5A5346] uppercase tracking-wider block mb-0.5">GITHUB</span>
+                  <span className="font-mono-tech text-xs text-[#17140F] font-semibold truncate block">salharits21</span>
                 </div>
-                <div className="p-1.5 rounded bg-white/10 text-white group-hover:bg-white group-hover:text-black transition-colors shrink-0 ml-2">
+                <div className="p-2 rounded-lg bg-[#17140F] text-white border-2 border-[#17140F] shrink-0">
                   <GitHubIcon className="w-4 h-4" />
                 </div>
               </a>
 
               {/* Phone */}
-              <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center justify-between group hover:border-[#8B5CF6]/50 transition-colors">
+              <div className="bg-[#FFFDF8] p-4 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] flex items-center justify-between gap-3 hover:-translate-y-0.5 transition-transform">
                 <div>
-                  <span className="font-mono-tech text-[10px] text-[#8e9192] uppercase block mb-0.5">PHONE</span>
-                  <span className="font-mono-tech text-xs text-white font-medium block">{phone}</span>
+                  <span className="font-mono-tech text-[10px] text-[#5A5346] uppercase tracking-wider flex items-center gap-1 mb-0.5">
+                    <Phone className="w-3 h-3 text-[#8B5CF6]" />
+                    PHONE
+                  </span>
+                  <span className="font-mono-tech text-xs text-[#17140F] font-semibold block">{phone}</span>
                 </div>
                 <button
                   onClick={() => copyToClipboard(phone, "phone")}
                   title="Copy Phone"
-                  className="p-1.5 rounded bg-white/5 hover:bg-white/10 text-[#c4c7c8] hover:text-white transition-colors shrink-0 ml-2"
+                  className="p-2 rounded-lg bg-[#FFF1DC] hover:bg-[#C8F24E] text-[#17140F] border-2 border-[#17140F] transition-colors shrink-0"
                 >
-                  {copiedPhone ? <Check className="w-4 h-4 text-[#10B981]" /> : <Copy className="w-4 h-4" />}
+                  {copiedPhone ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
               {/* Location */}
-              <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-center gap-2 sm:col-span-2">
+              <div className="bg-[#FFFDF8] p-4 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] flex items-center gap-2 sm:col-span-2">
                 <div>
-                  <span className="font-mono-tech text-[10px] text-[#8e9192] uppercase block mb-0.5">LOCATION</span>
-                  <span className="font-mono-tech text-xs text-white font-medium block">{location}</span>
+                  <span className="font-mono-tech text-[10px] text-[#5A5346] uppercase tracking-wider flex items-center gap-1 mb-0.5">
+                    <MapPin className="w-3 h-3 text-[#FF5A5F]" />
+                    LOCATION
+                  </span>
+                  <span className="font-mono-tech text-xs text-[#17140F] font-semibold block">{location}</span>
                 </div>
               </div>
 
             </div>
 
             {/* Action CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 relative z-10">
               <a
                 href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white font-sans font-semibold text-sm rounded-xl px-7 py-3 shadow-lg shadow-[#3B82F6]/25 transition-all transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-[#2F6BFF] hover:bg-[#1F55E0] text-white font-sans font-bold text-sm rounded-xl px-7 py-3 border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] hover:shadow-[5px_5px_0_#17140F] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
               >
                 <Send className="w-4 h-4" />
                 <span>Email Me</span>
               </a>
 
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#0A66C2] hover:bg-[#084e96] text-white font-sans font-semibold text-sm rounded-xl px-6 py-3 shadow-lg shadow-[#0A66C2]/25 transition-all transform hover:-translate-y-0.5"
-              >
-                <LinkedInIcon className="w-4 h-4" />
-                <span>LinkedIn Profile</span>
-              </a>
-
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-sans font-semibold text-sm rounded-xl px-6 py-3 transition-all transform hover:-translate-y-0.5"
-              >
-                <GitHubIcon className="w-4 h-4" />
-                <span>GitHub Profile</span>
-              </a>
-
               <button
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-2 glass-panel hover:bg-white/10 text-[#c4c7c8] hover:text-white font-sans font-semibold text-sm rounded-xl px-6 py-3 transition-all"
+                className="inline-flex items-center gap-2 bg-[#FFFDF8] hover:bg-[#C8F24E] text-[#17140F] font-sans font-bold text-sm rounded-xl px-6 py-3 border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] hover:shadow-[5px_5px_0_#17140F] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all"
               >
                 <ArrowUp className="w-4 h-4" />
                 <span>Back to Top</span>
@@ -180,22 +176,22 @@ export default function ContactSection() {
       </div>
 
       {/* Footer Sub-Bar */}
-      <div className="w-full border-t border-white/10 bg-[#0e0e0e] py-8">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-4 font-mono-tech text-xs text-[#8e9192]">
+      <div className="w-full border-t-2 border-[#17140F] bg-[#17140F] py-8">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-4 font-mono-tech text-xs text-[#FFF9F0]/70">
           <div>
             &copy; 2026 Faishal Harits Al Fajri • Built with precision.
           </div>
-          <div className="flex items-center space-x-6">
-            <a href={github} target="_blank" rel="noopener noreferrer" className="hover:text-[#3B82F6] transition-colors flex items-center gap-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <a href={github} target="_blank" rel="noopener noreferrer" className="hover:text-[#C8F24E] transition-colors flex items-center gap-1.5">
               <GitHubIcon className="w-3.5 h-3.5" />
               <span>GitHub</span>
             </a>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#3B82F6] transition-colors flex items-center gap-1">
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#C8F24E] transition-colors flex items-center gap-1.5">
               <LinkedInIcon className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
             </a>
             <span>Kendal, Indonesia</span>
-            <button onClick={scrollToTop} className="hover:text-white transition-colors">
+            <button onClick={scrollToTop} className="hover:text-[#C8F24E] transition-colors">
               Back to top &uarr;
             </button>
           </div>
@@ -205,7 +201,3 @@ export default function ContactSection() {
     </footer>
   );
 }
-
-
-
-

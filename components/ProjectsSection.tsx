@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   ArrowUpRight,
   X,
@@ -12,6 +13,7 @@ import {
   SquareArrowOutUpRight,
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import SectionHeading from "@/components/SectionHeading";
 
 interface ProjectItem {
   id: string;
@@ -58,7 +60,7 @@ export default function ProjectsSection() {
     },
     {
       id: "fariza-house",
-      label: "DESKTOP APPLICATION",
+      label: "CLIENT PROJECT",
       title: "Fariza House Management System",
       role: "Fullstack Developer",
       timeline: "October 2026",
@@ -72,7 +74,7 @@ export default function ProjectsSection() {
     },
     {
       id: "fariza-mart",
-      label: "DESKTOP APPLICATION",
+      label: "CLIENT PROJECT",
       title: "Fariza Mart POS",
       role: "Fullstack Developer",
       timeline: "October 2026",
@@ -127,17 +129,15 @@ export default function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8">
+    <section id="projects" className="mb-32 max-w-6xl mx-auto px-6 sm:px-8 scroll-mt-28">
 
       {/* Section Headline */}
       <ScrollReveal direction="up" distance={30} duration={600}>
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-12 tracking-tight">
-          Selected Projects
-        </h2>
+        <SectionHeading accent="#2F6BFF">Selected Projects</SectionHeading>
       </ScrollReveal>
 
-      {/* Editorial Case Studies Stack */}
-      <div className="space-y-10">
+      {/* Project Cards */}
+      <div className="space-y-8">
         {projects.map((proj, idx) => (
           <ScrollReveal
             key={proj.id}
@@ -148,53 +148,53 @@ export default function ProjectsSection() {
           >
             <div
               onClick={() => setSelectedProject(proj)}
-              className="glass-panel glass-panel-hover p-8 rounded-3xl cursor-pointer group relative overflow-hidden transition-all duration-300 border border-white/10"
+              className="neo-card neo-card-hover cursor-pointer group relative overflow-hidden"
             >
-              {/* Background Glow */}
+              {/* Accent top band */}
               <div
-                className={`absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl opacity-20 pointer-events-none bg-gradient-to-bl ${proj.bgGradient}`}
+                className="h-2.5 w-full border-b-2 border-[#17140F]"
+                style={{ backgroundColor: proj.accentColor }}
               />
 
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+              <div className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
 
                 {/* Meta & Main Details */}
                 <div className="max-w-2xl space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span
-                      className="font-mono-tech text-xs font-semibold uppercase px-3 py-1 rounded-md border"
+                      className="font-mono-tech text-[10px] sm:text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[#17140F] shadow-[1.5px_1.5px_0_#17140F]"
                       style={{
-                        color: proj.accentColor,
-                        borderColor: `${proj.accentColor}40`,
-                        backgroundColor: `${proj.accentColor}10`,
+                        color: "#17140F",
+                        backgroundColor: `${proj.accentColor}40`,
                       }}
                     >
                       {proj.label}
                     </span>
-                    <span className="font-mono-tech text-xs text-[#8e9192]">
+                    <span className="font-mono-tech text-[11px] sm:text-xs text-[#5A5346]">
                       {proj.role} • {proj.timeline}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white group-hover:text-[#3B82F6] transition-colors">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#17140F] transition-colors">
                     {proj.title}
                   </h3>
 
-                  <p className="font-sans text-base text-[#c4c7c8] leading-relaxed">
+                  <p className="font-sans text-base text-[#5A5346] leading-relaxed">
                     {proj.description}
                   </p>
 
                   {proj.additionalContext && (
-                    <p className="font-sans text-xs italic text-[#8e9192]">
+                    <p className="font-sans text-xs italic text-[#5A5346]/80">
                       {proj.additionalContext}
                     </p>
                   )}
 
                   {/* Tech Badges */}
-                  <div className="flex flex-wrap gap-2 pt-2">
+                  <div className="flex flex-wrap gap-2 pt-1">
                     {proj.tech.map((t) => (
                       <span
                         key={t}
-                        className="font-mono-tech text-xs px-3 py-1 rounded-md bg-white/5 border border-white/10 text-[#c4c7c8]"
+                        className="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#FFF9F0] border-2 border-[#17140F]/80 text-[#17140F]"
                       >
                         {t}
                       </span>
@@ -202,10 +202,27 @@ export default function ProjectsSection() {
                   </div>
                 </div>
 
-                {/* Action Button */}
-                <div className="flex items-center gap-2 font-sans font-semibold text-sm text-white group-hover:text-[#3B82F6] transition-colors shrink-0">
-                  <span>View Case Study</span>
-                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                {/* Thumbnail + Action */}
+                <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
+                  {proj.image && (
+                    <div className="relative w-full sm:w-56 lg:w-52 aspect-[50/23] rounded-xl overflow-hidden border-2 border-[#17140F] shadow-[4px_4px_0_#17140F] -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                      <Image
+                        src={proj.image}
+                        alt={proj.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 220px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  )}
+
+                  <span
+                    className="inline-flex items-center gap-2 font-sans font-bold text-sm text-[#17140F] px-4 py-2 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] group-hover:shadow-[5px_5px_0_#17140F] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                    style={{ backgroundColor: `${proj.accentColor}40` }}
+                  >
+                    <span>View Case Study</span>
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
                 </div>
 
               </div>
@@ -217,69 +234,68 @@ export default function ProjectsSection() {
 
       {/* Interactive Project Detail Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#17140F]/45 backdrop-blur-sm">
           <div
-            className="glass-panel p-6 sm:p-10 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative border border-white/15 shadow-2xl space-y-6"
+            className="bg-[#FFF9F0] p-5 sm:p-9 rounded-[2rem] max-w-4xl w-full max-h-[90vh] overflow-y-auto relative border-2 border-[#17140F] shadow-[10px_10px_0_#17140F] space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={() => setSelectedProject(null)}
               aria-label="Close project details"
-              className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/15 text-[#c4c7c8] hover:text-white transition-colors z-20"
+              className="absolute top-5 right-5 p-2 rounded-full bg-[#FFD23F] hover:bg-[#FF5A5F] text-[#17140F] hover:text-white border-2 border-[#17140F] shadow-[2px_2px_0_#17140F] transition-colors z-20"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Modal Header */}
-            <div>
+            <div className="pr-12">
               <span
-                className="font-mono-tech text-xs font-bold uppercase px-3 py-1 rounded-md border inline-block mb-3"
+                className="font-mono-tech text-[10px] sm:text-xs font-bold uppercase px-3 py-1 rounded-full border-2 border-[#17140F] inline-block mb-3 shadow-[1.5px_1.5px_0_#17140F]"
                 style={{
-                  color: selectedProject.accentColor,
-                  borderColor: `${selectedProject.accentColor}40`,
-                  backgroundColor: `${selectedProject.accentColor}10`,
+                  color: "#17140F",
+                  backgroundColor: `${selectedProject.accentColor}40`,
                 }}
               >
                 {selectedProject.label}
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#17140F]">
                 {selectedProject.title}
               </h3>
             </div>
 
-            {/* 1900x868 (Aspect Ratio 50:23) Image Slot Under Title */}
-            <div className="w-full aspect-[50/23] rounded-2xl overflow-hidden relative border border-white/10 bg-[#101014] flex items-center justify-center group/media shadow-lg">
+            {/* Image Slot */}
+            <div className="w-full aspect-[50/23] rounded-2xl overflow-hidden relative border-2 border-[#17140F] shadow-[4px_4px_0_#17140F] bg-[#FFF1DC] flex items-center justify-center group/media">
               {selectedProject.image ? (
-                <img
+                <Image
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover group-hover/media:scale-105 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover group-hover/media:scale-105 transition-transform duration-500"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 relative overflow-hidden bg-gradient-to-br from-white/[0.04] via-transparent to-white/[0.02]">
-                  {/* Subtle background grid & glow */}
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 relative overflow-hidden">
                   <div className="absolute inset-0 grid-texture opacity-60 pointer-events-none" />
                   <div
-                    className="absolute -top-10 -right-10 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none"
+                    className="absolute -top-10 -right-10 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
                     style={{ backgroundColor: selectedProject.accentColor }}
                   />
 
                   <div className="relative z-10 flex flex-col items-center text-center space-y-2">
                     <div
-                      className="p-3 rounded-2xl border"
+                      className="p-3 rounded-2xl border-2 border-[#17140F]"
                       style={{
-                        backgroundColor: `${selectedProject.accentColor}15`,
-                        borderColor: `${selectedProject.accentColor}30`,
-                        color: selectedProject.accentColor,
+                        backgroundColor: `${selectedProject.accentColor}40`,
+                        color: "#17140F",
                       }}
                     >
                       <ImageIcon className="w-6 h-6" />
                     </div>
-                    <p className="font-mono-tech text-xs sm:text-sm font-semibold text-white">
+                    <p className="font-mono-tech text-xs sm:text-sm font-bold text-[#17140F]">
                       {selectedProject.title}
                     </p>
-                    <span className="font-mono-tech text-[10px] sm:text-xs text-[#8e9192] px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                    <span className="font-mono-tech text-[10px] sm:text-xs text-[#17140F] px-3 py-1 rounded-full bg-[#FFFDF8] border-2 border-[#17140F]">
                       1900 × 868 • Ratio 50:23
                     </span>
                   </div>
@@ -288,17 +304,17 @@ export default function ProjectsSection() {
             </div>
 
             {/* Metadata Grid */}
-            <div className="grid grid-cols-2 gap-4 p-4 rounded-xl bg-white/5 border border-white/10 font-mono-tech text-xs">
+            <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-[#FFF1DC] border-2 border-[#17140F] font-mono-tech text-xs">
               <div>
-                <span className="text-[#8e9192] uppercase block mb-1">Role</span>
-                <span className="text-white font-semibold flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <span className="text-[#5A5346] uppercase block mb-1">Role</span>
+                <span className="text-[#17140F] font-bold flex items-center gap-1.5">
+                  <UserCheck className="w-3.5 h-3.5 text-[#2F6BFF]" />
                   {selectedProject.role}
                 </span>
               </div>
               <div>
-                <span className="text-[#8e9192] uppercase block mb-1">Timeline</span>
-                <span className="text-white font-semibold flex items-center gap-1.5">
+                <span className="text-[#5A5346] uppercase block mb-1">Timeline</span>
+                <span className="text-[#17140F] font-bold flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-[#8B5CF6]" />
                   {selectedProject.timeline}
                 </span>
@@ -307,14 +323,14 @@ export default function ProjectsSection() {
 
             {/* Overview */}
             <div>
-              <h4 className="font-display text-sm font-bold text-white mb-2 uppercase tracking-wider">
+              <h4 className="font-display text-sm font-bold text-[#17140F] mb-2 uppercase tracking-wider">
                 Overview
               </h4>
-              <p className="font-sans text-sm text-[#c4c7c8] leading-relaxed">
+              <p className="font-sans text-sm text-[#5A5346] leading-relaxed">
                 {selectedProject.description}
               </p>
               {selectedProject.additionalContext && (
-                <p className="font-sans text-xs italic text-[#8e9192] mt-2">
+                <p className="font-sans text-xs italic text-[#5A5346]/80 mt-2">
                   {selectedProject.additionalContext}
                 </p>
               )}
@@ -323,13 +339,15 @@ export default function ProjectsSection() {
             {/* Key Contributions */}
             {selectedProject.contributions && (
               <div>
-                <h4 className="font-display text-sm font-bold text-white mb-3 uppercase tracking-wider">
+                <h4 className="font-display text-sm font-bold text-[#17140F] mb-3 uppercase tracking-wider">
                   Engineering Scope &amp; Contributions
                 </h4>
-                <ul className="space-y-2 font-sans text-sm text-[#c4c7c8]">
+                <ul className="space-y-2.5 font-sans text-sm text-[#5A5346]">
                   {selectedProject.contributions.map((c, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle className="w-4 h-4 text-[#10B981] mt-0.5 shrink-0" />
+                      <span className="w-5 h-5 rounded-full bg-[#C8F24E] border-2 border-[#17140F] flex items-center justify-center shrink-0 mt-0.5">
+                        <CheckCircle className="w-3 h-3 text-[#17140F]" />
+                      </span>
                       <span>{c}</span>
                     </li>
                   ))}
@@ -339,14 +357,14 @@ export default function ProjectsSection() {
 
             {/* Tech Stack */}
             <div>
-              <h4 className="font-display text-sm font-bold text-white mb-3 uppercase tracking-wider">
+              <h4 className="font-display text-sm font-bold text-[#17140F] mb-3 uppercase tracking-wider">
                 Technologies Used
               </h4>
               <div className="flex flex-wrap gap-2">
                 {selectedProject.tech.map((t) => (
                   <span
                     key={t}
-                    className="font-mono-tech text-xs px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/10 text-white"
+                    className="font-mono-tech text-xs px-3.5 py-1.5 rounded-full bg-[#FFFDF8] border-2 border-[#17140F] text-[#17140F] shadow-[1.5px_1.5px_0_#17140F]"
                   >
                     {t}
                   </span>
@@ -355,13 +373,13 @@ export default function ProjectsSection() {
             </div>
 
             {/* Modal Footer Action */}
-            <div className="pt-4 border-t border-white/10 flex flex-wrap justify-end gap-3">
+            <div className="pt-5 border-t-2 border-dashed border-[#17140F]/25 flex flex-wrap justify-end gap-3">
               {selectedProject.webUrl && (
                 <a
                   href={selectedProject.webUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-sans text-xs font-semibold px-6 py-2.5 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#FFFDF8] hover:bg-[#FFD23F] text-[#17140F] font-sans text-xs font-bold px-6 py-2.5 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] transition-colors"
                 >
                   <Globe className="w-4 h-4" />
                   Visit Web
@@ -372,7 +390,7 @@ export default function ProjectsSection() {
                   href={selectedProject.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#3B82F6] hover:bg-[#2563EB] text-white font-sans text-xs font-semibold px-6 py-2.5 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#2F6BFF] hover:bg-[#1F55E0] text-white font-sans text-xs font-bold px-6 py-2.5 rounded-xl border-2 border-[#17140F] shadow-[3px_3px_0_#17140F] transition-colors"
                 >
                   <SquareArrowOutUpRight className="w-4 h-4" />
                   View Project
@@ -387,4 +405,3 @@ export default function ProjectsSection() {
     </section>
   );
 }
-
